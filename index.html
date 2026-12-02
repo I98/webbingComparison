@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webbing Comparison</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Highline webbing comparison</h1>
+      <p class="sub">Elongation (%) against force (kN). Solid lines and filled dots are measured. Values between data points are linearly interpolated. Dashed segments are extrapolated.</p>
+    </header>
+
+    <section class="card">
+      <div class="controls">
+        <label>From <input type="number" id="xMin" value="1" min="0" step="0.5"> kN</label>
+        <label>to <input type="number" id="xMax" value="10" min="0.5" step="0.5"> kN</label>
+        <label><input type="checkbox" id="extrapolate" checked> Extrapolate outside measured range</label>
+        <label><input type="checkbox" id="originAnchor" checked> Assume 0 % at 0 kN</label>
+      </div>
+      <div class="chart-wrap"><canvas id="chart" aria-label="Elongation vs force chart" role="img"></canvas></div>
+      <p id="emptyMsg" class="empty" hidden>Select webbings in the table below to plot them.</p>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>Webbings</h2>
+        <div class="btns">
+          <button type="button" id="selAll">Select shown</button>
+          <button type="button" id="selNone">Clear selection</button>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="search" id="search" placeholder="Search name or supplier…" aria-label="Search webbings">
+        <select id="supplierFilter" aria-label="Filter by supplier">
+          <option value="">All suppliers</option>
+        </select>
+        <label><input type="checkbox" id="availableOnly"> Available only</label>
+        <label><input type="checkbox" id="selectedOnly"> Selected only</label>
+        <span id="count" class="count"></span>
+      </div>
+      <div class="table-scroll">
+        <table id="table">
+          <thead>
+            <tr>
+              <th></th>
+              <th data-sort="name">Name</th>
+              <th data-sort="supplier">Supplier</th>
+              <th data-sort="weight" class="num">Weight g/m</th>
+              <th data-sort="mbs" class="num">MBS kN</th>
+              <th data-sort="n" class="num">Points</th>
+              <th data-sort="e5" class="num">% @ 5 kN</th>
+              <th data-sort="e10" class="num">% @ 10 kN</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="noMatch" class="empty-row" hidden>No webbings match these filters.</p>
+      </div>
+      <p class="hint"><em>Italic</em> values are interpolated or extrapolated, not measured.</p>
+    </section>
+
+    <section class="card">
+      <h2 id="formTitle">Add your own webbing</h2>
+      <form id="form" autocomplete="off">
+        <input type="hidden" id="editId">
+        <div class="row">
+          <label>Name <input id="fName" required></label>
+          <label>Supplier <input id="fSupplier" list="supplierList"></label>
+          <datalist id="supplierList"></datalist>
+          <label>Weight (g/m) <input id="fWeight" type="number" step="any" min="0"></label>
+          <label>MBS (kN) <input id="fMbs" type="number" step="any" min="0"></label>
+        </div>
+        <label class="block">Data points: one <code>kN, %</code> pair per line
+          <textarea id="fPoints" rows="6" placeholder="1, 1.2&#10;5, 4.9&#10;10, 9.0" required></textarea>
+        </label>
+        <p id="formErr" class="err" hidden></p>
+        <div class="btns">
+          <button type="submit" class="primary" id="submitBtn">Add webbing</button>
+          <button type="button" id="cancelEdit" hidden>Cancel</button>
+          <span class="spacer"></span>
+          <button type="button" id="exportBtn">Export my webbings</button>
+          <label class="filebtn">Import JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+        </div>
+      </form>
+      <p class="hint">Your own webbings are saved in this browser (localStorage).</p>
+    </section>
+  </main>
+  <script src="app.js?v=4"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+._*
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python (serve.py)
+__pycache__/
+*.pyc
+
+# Source spreadsheet (data now lives in data/webbings.json)
+*.xlsx
+~$*.xlsx
+
+# Local Claude Code settings
+.claude/settings.local.json

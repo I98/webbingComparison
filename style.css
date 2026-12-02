@@ -1,0 +1,92 @@
+:root {
+  color-scheme: light;
+  --page: #f9f9f7;
+  --surface: #fcfcfb;
+  --ink: #0b0b0b;
+  --ink-2: #52514e;
+  --muted: #898781;
+  --grid: #e1e0d9;
+  --axis: #c3c2b7;
+  --border: rgba(11, 11, 11, 0.10);
+  --accent: #2a78d6;
+  --err: #d03b3b;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100;
+  --s5: #e87ba4; --s6: #008300; --s7: #6250d6; --s8: #e34948;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 0 0 12px; }
+.sub, .hint { color: var(--ink-2); margin: 0 0 16px; }
+.hint { font-size: 12px; margin: 8px 0 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin-bottom: 12px; color: var(--ink-2); }
+.controls input[type=number] { width: 64px; }
+.chart-wrap { position: relative; height: 460px; }
+.empty { text-align: center; color: var(--muted); margin: -240px 0 220px; position: relative; }
+
+input, textarea, button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; resize: vertical; }
+button, .filebtn { cursor: pointer; }
+button:hover, .filebtn:hover { border-color: var(--axis); }
+button.primary { background: var(--accent); color: #fff; border-color: transparent; }
+button.link { background: none; border: none; color: var(--accent); padding: 2px 4px; }
+.filebtn { border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; background: var(--page); }
+
+.btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spacer { flex: 1; }
+.table-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.table-head h2 { margin: 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 8px; color: var(--ink-2); }
+.filters input[type=search] { flex: 1 1 220px; min-width: 0; }
+select { font: inherit; color: var(--ink); background: var(--page); border: 1px solid var(--border); border-radius: 6px; padding: 5px 8px; }
+.count { margin-left: auto; font-size: 12px; color: var(--muted); }
+.empty-row { text-align: center; color: var(--muted); padding: 16px 0; margin: 0; }
+td a { color: var(--accent); text-decoration: none; }
+td a:hover { text-decoration: underline; }
+tr.unavail td:nth-child(2) { color: var(--ink-2); }
+.table-scroll { overflow-x: auto; max-height: 560px; overflow-y: auto; }
+thead th { position: sticky; top: 0; background: var(--surface); z-index: 1; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: left; white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; font-size: 12px; }
+th[data-sort] { cursor: pointer; user-select: none; }
+th[data-sort]:hover { color: var(--ink); }
+th.sorted::after { content: " ▲"; font-size: 10px; }
+th.sorted.desc::after { content: " ▼"; }
+.num { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--page); }
+td.est { font-style: italic; color: var(--ink-2); }
+.swatch { display: inline-block; width: 18px; height: 0; border-top: 3px solid transparent; vertical-align: middle; margin-left: 6px; }
+.tag { font-size: 11px; color: var(--muted); margin-left: 6px; }
+
+form .row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+form .row label { display: flex; flex-direction: column; gap: 4px; color: var(--ink-2); flex: 1 1 160px; }
+label.block { display: block; color: var(--ink-2); margin-bottom: 12px; }
+label.block textarea { margin-top: 4px; }
+.err { color: var(--err); margin: 0 0 12px; }
+code { font-size: 12px; }
